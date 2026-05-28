@@ -1,0 +1,16 @@
+node_modules
+.next
+.env
+.env.local
+.local-chromium
+dist
+build
+.cache
+uploads
+*.log
+*.sqlite
+*.db
+.DS_Store
+Thumbs.db
+.vercel
+.render

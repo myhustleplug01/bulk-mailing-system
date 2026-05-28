@@ -1,0 +1,76 @@
+services:
+
+  # BACKEND API
+  - type: web
+    name: bulk-mailing-api
+
+    runtime: node
+
+    plan: free
+
+    rootDir: backend
+
+    buildCommand: npm install
+
+    startCommand: node server.js
+
+    envVars:
+
+      - key: NODE_ENV
+        value: production
+
+      - key: DATABASE_URL
+        sync: false
+
+      - key: REDIS_URL
+        sync: false
+
+      - key: JWT_SECRET
+        sync: false
+
+      - key: POSTGRID_API_KEY
+        sync: false
+
+      - key: NOWPAYMENTS_API_KEY
+        sync: false
+
+      - key: NOWPAYMENTS_IPN_SECRET
+        sync: false
+
+
+  # BACKGROUND WORKER
+  - type: worker
+    name: bulk-mailing-worker
+
+    runtime: node
+
+    plan: free
+
+    rootDir: backend
+
+    buildCommand: npm install
+
+    startCommand: node worker.js
+
+    envVars:
+
+      - key: NODE_ENV
+        value: production
+
+      - key: DATABASE_URL
+        sync: false
+
+      - key: REDIS_URL
+        sync: false
+
+      - key: JWT_SECRET
+        sync: false
+
+      - key: POSTGRID_API_KEY
+        sync: false
+
+      - key: NOWPAYMENTS_API_KEY
+        sync: false
+
+      - key: NOWPAYMENTS_IPN_SECRET
+        sync: false
